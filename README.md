@@ -27,12 +27,10 @@ Recover the terminal with `reset` (or `printf '\e[?1000l\e[?1002l\e[?1003l\e[?10
 `verify.ts` automates the check. It launches the TUI on the current terminal,
 hard-kills turbo's whole subtree (SIGKILL skips the exit handler, like a crash
 or OOM), then asks the terminal itself whether mouse reporting is still on via
-a DECRQM query (`CSI ? 1003 $ p`). No dependencies and no pty library: Node
-runs the TypeScript directly, and a real terminal already provides the tty.
+a DECRQM query (`CSI ? 1003 $ p`).
 
 ```bash
-npm install
-node verify.ts            # Node v23.6+/v25; on v22.6+ use --experimental-strip-types
+node verify.ts
 ```
 
 ```
