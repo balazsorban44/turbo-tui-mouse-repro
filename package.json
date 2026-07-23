@@ -1,6 +1,7 @@
 {
   "name": "turbo-tui-mouse-repro",
   "private": true,
+  "type": "module",
   "packageManager": "npm@10.9.0",
   "workspaces": ["apps/*"],
   "scripts": { "dev": "turbo run dev" },

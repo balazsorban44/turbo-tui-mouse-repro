@@ -22,22 +22,26 @@ pkill -9 -f '@turbo/.*/bin/turbo'
 
 Recover the terminal with `reset` (or `printf '\e[?1000l\e[?1002l\e[?1003l\e[?1006l'`).
 
-## Reproduce headlessly
+## Reproduce with a script
 
-`verify.py` drives the TUI under a pty (with a real window size, otherwise
-turbo falls back to stream mode), SIGKILLs the real turbo binary, and checks
-whether the disable sequence was emitted:
+`verify.ts` automates the check. It launches the TUI on the current terminal,
+hard-kills turbo's whole subtree (SIGKILL skips the exit handler, like a crash
+or OOM), then asks the terminal itself whether mouse reporting is still on via
+a DECRQM query (`CSI ? 1003 $ p`). No dependencies and no pty library: Node
+runs the TypeScript directly, and a real terminal already provides the tty.
 
 ```bash
 npm install
-python3 verify.py
+node verify.ts            # Node v23.6+/v25; on v22.6+ use --experimental-strip-types
 ```
 
 ```
-turbo 2.10.6-canary.5
-mouse reporting enabled on boot : True
-mouse reporting restored on kill: False   <-- False = terminal left broken
+mouse reporting (mode 1003) still enabled after hard-kill: true
+REPRODUCED: turbo left the terminal in mouse-reporting mode.
 ```
+
+Exit code 1 = reproduced, 0 = terminal was restored, 2 = not run in a real
+terminal. It restores the terminal before exiting either way.
 
 ## Notes
 
