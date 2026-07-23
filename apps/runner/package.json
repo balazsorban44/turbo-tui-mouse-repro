@@ -1,0 +1,7 @@
+{
+  "name": "runner",
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "node -e \"console.log('runner up'); setInterval(()=>{}, 1e9)\""
+  }
+}
