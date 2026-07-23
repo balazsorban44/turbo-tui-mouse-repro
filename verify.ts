@@ -7,9 +7,6 @@
  * a crash / OOM / force-kill), then asks the terminal itself whether mouse
  * reporting (DEC private mode 1003) is still set using a DECRQM query. A real,
  * cleaned-up exit would answer "reset"; the bug leaves it "set".
- *
- * Node runs TypeScript natively (v22.6+ with --experimental-strip-types,
- * v23.6+/v25 with no flag), so: `node verify.ts`
  */
 import { spawn } from "node:child_process";
 import { execFileSync } from "node:child_process";
